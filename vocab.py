@@ -8,6 +8,20 @@ if "ans1_val" not in st.session_state:
     st.session_state.ans1_val = ""
 if "ans2_val" not in st.session_state:
     st.session_state.ans2_val = ""
+if "ans3_val" not in st.session_state:
+    st.session_state.ans3_val = ""
+if "ans4_val" not in st.session_state:
+    st.session_state.ans5_val = ""
+if "ans6_val" not in st.session_state:
+    st.session_state.ans6_val = ""
+if "ans7_val" not in st.session_state:
+    st.session_state.ans7_val = ""
+if "ans8_val" not in st.session_state:
+    st.session_state.ans8_val = ""
+if "ans9_val" not in st.session_state:
+    st.session_state.ans9_val = ""
+if "ans10_val" not in st.session_state:
+    st.session_state.ans10_val = ""
 
 
 
@@ -15,6 +29,14 @@ if "ans2_val" not in st.session_state:
 def reset_game():
     st.session_state.ans1_val = ""  # เคลียร์ค่าช่องข้อ 1
     st.session_state.ans2_val = ""  # เคลียร์ค่าช่องข้อ 2
+    st.session_state.ans3_val = ""
+    st.session_state.ans4_val = ""
+    st.session_state.ans5_val = ""
+    st.session_state.ans6_val = ""
+    st.session_state.ans7_val = ""
+    st.session_state.ans8_val = ""
+    st.session_state.ans9_val = ""
+    st.session_state.ans10_val = ""
     st.session_state.start = time.time()  # เริ่มเวลาใหม่
     st.session_state.is_ended = False  # ปิด Dialog
 
@@ -23,12 +45,20 @@ def reset_game():
 # 📌 ฟังก์ชัน MessageBox (Dialog)
 # ----------------------------------------------------
 @st.dialog("📊 สรุปผลการเล่นเกม")
-def show_result_dialog(ans1, ans2):
+def show_result_dialog(ans1, ans2, ans3, ans4, ans5, ans6, ans7, ans8, ans9, ans10):
     st.balloons()
     score = 0
 
     u_ans1 = ans1.strip().lower()
     u_ans2 = ans2.strip().lower()
+    u_ans3 = ans1.strip().lower()
+    u_ans4 = ans2.strip().lower()
+    u_ans5 = ans1.strip().lower()
+    u_ans6 = ans2.strip().lower()
+    u_ans7 = ans1.strip().lower()
+    u_ans8 = ans2.strip().lower()
+    u_ans9 = ans1.strip().lower()
+    u_ans10 = ans2.strip().lower()
 
     # ตรวจข้อ 1
     if u_ans1 == "apple":
@@ -43,6 +73,32 @@ def show_result_dialog(ans1, ans2):
         score += 1
     else:
         st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans2}')")
+
+    if u_ans3 == "lemon":
+        st.success("✅ ข้อ 2: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans3}')")
+
+    if u_ans4 == "glasses":
+        st.success("✅ ข้อ 2: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans4}')")
+        
+        if u_ans5 == "banana":
+        st.success("✅ ข้อ 2: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans5}')")
+
+    if u_ans6 == "car":
+        st.success("✅ ข้อ 2: ถูกต้อง")
+        score += 1
+    else:
+        st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans6}')")
+
+    
 
     # ✏️ [พื้นที่สำหรับนักเรียน]: เพิ่มตรวจข้อ 3, 4 ตรงนี้
 
